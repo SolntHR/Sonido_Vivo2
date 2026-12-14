@@ -6,9 +6,12 @@ type Props = {
     error?: string;
     id?: string;
     deshabilitado?: boolean;
+    autoCompletar?: string;
+    sugerencia?: string;
+    idDescripcion?: string;
 };
 
-function Input({tipo, nombre, valor, alCambiar, error, id, deshabilitado = false}: Props){
+function Input({tipo, nombre, valor, alCambiar, error, id, deshabilitado = false, autoCompletar, sugerencia, idDescripcion}: Props){
     return(
         <input
         id={id}
@@ -16,7 +19,10 @@ function Input({tipo, nombre, valor, alCambiar, error, id, deshabilitado = false
         name={nombre}
         className={`form-control ${error ? 'is-invalid' : ''}`}
         aria-invalid={error ? true : undefined}
+        aria-describedby={idDescripcion}
         disabled={deshabilitado}
+        autoComplete={autoCompletar}
+        placeholder={sugerencia}
 
         value={valor}
 

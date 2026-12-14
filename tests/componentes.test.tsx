@@ -1,12 +1,19 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import BotonAgregar from '../src/componentes/atomos/BotonAgregar';
 import BotonCarrito from '../src/componentes/atomos/BotonCarrito';
+import CampoFormulario from '../src/componentes/moleculas/CampoFormulario';
+import { AuthProvider } from '../src/context/AuthContext';
 import Contacto from '../src/paginas/Contacto';
 
+// Contacto usa useAuth (para completar nombre y correo si hay sesión) y Link,
+// por eso se renderiza dentro de AuthProvider y de un Router, igual que en App.tsx.
 describe('clases responsivas en Contacto', () => {
-    const markup = renderToStaticMarkup(createElement(Contacto));
+    const markup = renderToStaticMarkup(
+        createElement(MemoryRouter, null, createElement(AuthProvider, null, createElement(Contacto))),
+    );
 
     it('mantiene la columna de información a ancho completo en móvil', () => {
         expect(markup).toContain('class="col-12 col-lg-4"');
@@ -60,5 +67,38 @@ describe('renderizado dinámico de BotonAgregar', () => {
 
         expect(markup).toContain('Sin Stock');
         expect(markup).toContain('disabled=""');
+    });
+});
+
+describe('CampoFormulario: etiqueta asociada, autocompletar y sugerencias', () => {
+    const campo = (nombre: string, tipo = 'text', error?: string) => renderToStaticMarkup(
+        createElement(CampoFormulario, { etiqueta: 'Campo', tipo, nombre, valor: '', alCambiar: vi.fn(), error }),
+    );
+
+    it('asocia la etiqueta al input con htmlFor/id', () => {
+        const markup = campo('correo', 'email');
+
+        expect(markup).toContain('for="campo-correo"');
+        expect(markup).toContain('id="campo-correo"');
+    });
+
+    it('activa el autocompletado del navegador y muestra una sugerencia de formato', () => {
+        const markup = campo('correo', 'email');
+
+        expect(markup).toContain('autoComplete="email"');
+        expect(markup).toContain('placeholder="nombre@correo.cl"');
+    });
+
+    it('usa current-password en el login y new-password al crear una contraseña', () => {
+        expect(campo('contrasena', 'password')).toContain('autoComplete="current-password"');
+        expect(campo('password', 'password')).toContain('autoComplete="new-password"');
+    });
+
+    it('marca el campo como inválido y lo enlaza con su mensaje de error', () => {
+        const markup = campo('rut', 'text', 'El RUN no es válido.');
+
+        expect(markup).toContain('aria-invalid="true"');
+        expect(markup).toContain('aria-describedby="campo-rut-error"');
+        expect(markup).toContain('El RUN no es válido.');
     });
 });
