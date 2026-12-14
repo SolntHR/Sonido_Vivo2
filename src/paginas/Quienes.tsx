@@ -77,6 +77,18 @@ function Quienes() {
                 ))}
             </div>
 
+                        <section className="mb-5" aria-labelledby="titulo-video">
+                <h2 id="titulo-video" className="fw-bold mb-4 text-gold text-uppercase text-center">Conoce la tienda</h2>
+                <div className="ratio ratio-16x9 mx-auto" style={{ maxWidth: '800px' }}>
+                    <iframe
+                        src="https://www.youtube.com/embed/GSkY_xmkoYg"
+                        title="Video de presentación de Sonido Vivo"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    ></iframe>
+                </div>
+            </section>
+
             <div className="text-center mt-5 pt-4">
                 <BotonDorado to="/productos" grande>Ver catálogo</BotonDorado>
             </div>

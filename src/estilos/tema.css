@@ -70,6 +70,15 @@
 .bg-patron-infinito .nav-link { color: #f2f2f2; }
 .bg-patron-infinito .nav-link:hover,
 .bg-patron-infinito .nav-link:focus { color: var(--gold); }
+/* Enlace de la página actual (NavLink agrega la clase .active y aria-current="page") */
+.bg-patron-infinito .navbar .nav-link.active {
+  color: var(--gold);
+  font-weight: 600 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.bg-patron-infinito .navbar .nav-link.active:hover { color: var(--gold-hover); }
 .bg-patron-infinito .card {
   background: rgba(20, 20, 20, 0.55);
   backdrop-filter: blur(10px);

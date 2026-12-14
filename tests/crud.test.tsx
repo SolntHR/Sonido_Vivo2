@@ -22,6 +22,9 @@ vi.mock('../src/api/categorias', () => ({ listarCategorias: vi.fn() }));
 
 const api = vi.mocked(apiProductos);
 
+// Estas pruebas escriben en varios campos del formulario: en equipos lentos pueden tardar más de 5 s
+vi.setConfig({ testTimeout: 20000 });
+
 const renderMantenedor = async () => {
     render(<MemoryRouter><AdminMantenedor /></MemoryRouter>);
     // Espera a que termine GET /productos y GET /categorias

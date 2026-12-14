@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import MenuUsuario from "./MenuUsuario";
 import { useAuth } from "../../context/AuthContext";
 import BotonCarrito from '../atomos/BotonCarrito';
 import { useCart } from "../../context/useCart";
 
-const enlaces = [
+// "tambien": otras rutas que pertenecen a la misma sección (ej. el detalle /producto/GA001 es parte de Productos)
+const enlaces: { to: string; texto: string; tambien?: string[] }[] = [
     { to: "/iniciopublico", texto: "Inicio" },
-    { to: "/productos", texto: "Productos" },
+    { to: "/productos", texto: "Productos", tambien: ["/producto/"] },
     { to: "/noticias", texto: "Noticias" },
     { to: "/quienes", texto: "Quienes somos" },
     { to: "/contacto", texto: "Contacto" },
@@ -18,6 +19,13 @@ function Navbar() {
     const { user } = useAuth();
     const cerrar = () => setAbierto(false);
     const { cantidadTotal, abrirCarrito } = useCart();
+    const { pathname } = useLocation();
+
+    // NavLink marca "active" cuando la URL coincide con el enlace; se suma la sección propia de cada enlace
+    const claseEnlace = (tambien: string[] = []) => ({ isActive }: { isActive: boolean }) => {
+        const activo = isActive || tambien.some((ruta) => pathname.startsWith(ruta));
+        return `nav-link fs-5 px-3 fw-medium${activo ? " active" : ""}`;
+    };
 
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-black sticky-top shadow border-bottom border-gold">
@@ -51,18 +59,18 @@ function Navbar() {
                     <ul className="navbar-nav ms-auto align-items-center mb-2 mb-lg-0">
                         {enlaces.map((e) => (
                             <li className="nav-item" key={e.to}>
-                                <Link className="nav-link fs-5 px-3 fw-medium" to={e.to} onClick={cerrar}>
+                                <NavLink className={claseEnlace(e.tambien)} to={e.to} onClick={cerrar}>
                                     {e.texto}
-                                </Link>
+                                </NavLink>
                             </li>
                         ))}
                         <li className="nav-item ms-lg-2 me-lg-4">
                             {user ? (
                                 <MenuUsuario />
                             ) : (
-                                <Link className="nav-link fs-5 px-3 fw-medium" to="/login" onClick={cerrar}>
+                                <NavLink className={claseEnlace(["/registro"])} to="/login" onClick={cerrar}>
                                     Iniciar Sesión
-                                </Link>
+                                </NavLink>
                             )}
                         </li>
                     </ul>
